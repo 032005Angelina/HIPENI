@@ -1,3 +1,5 @@
+
+
 <section class="slider">
     <div class="slides">
         <img src="images/images 1.jpg" class="slide active">

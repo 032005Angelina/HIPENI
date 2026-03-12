@@ -1,81 +1,69 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HIPENI Research Portal</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIPENI Research Portal</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
 
-<nav class="navbar">
-    <div class="nav-container">
-        <div class="logo">HIPENI</div>
-        
-        <div class="menu-toggle" id="mobile-menu">
-            <i class="ri-menu-line"></i>
-        </div>
-    </div>
+<?php include 'layouts/header.php'; ?>
 
-    <ul class="menu">
-        <li><a href="index.php?page=home">Home</a></li>
-        <li><a href="index.php?page=survey">Survey</a></li>
-        <li><a href="index.php?page=artikel">Artikel</a></li>
-        <li><a href="index.php?page=faq">FAQ</a></li>
-        <li><a href="#">Chatbot</a></li>
-        <li class="nav-btns">
-            <a href="#" class="btn-outline">Anggota</a>
-            <a href="#" class="btn-primary">Login</a>
-        </li>
-    </ul>
-</nav>
+<main class="main-content">
 
-<main>
 <?php
-    // Routing Sederhana
-    $page = isset($_GET['page']) ? $_GET['page'] : 'home';
-    $file = "pages/" . $page . ".php";
-    
-    if(file_exists($file)){
-        include $file;
-    } else {
-        include "pages/home.php";
-    }
+
+$page = isset($_GET['page']) ? $_GET['page'] : 'home';
+
+switch($page){
+
+case 'survey':
+include 'pages/survey_list.php';
+break;
+
+case 'survey_form':
+include 'pages/survey_form.php';
+break;
+
+case 'artikel':
+include 'pages/artikel.php';
+break;
+
+case 'chatbot':
+include 'pages/chatbot.php';
+break;
+
+case 'login':
+include 'pages/login.php';
+break;
+
+case 'register':
+include 'pages/Register.php';
+break;
+
+case 'faq':
+include 'pages/faq.php';
+break;
+
+default:
+include 'pages/home.php';
+
+}
+
 ?>
+
 </main>
 
-<?php include "pages/footer.php"; ?>
-
-<script>
-    // Logic Navbar Mobile
-    const menuToggle = document.getElementById('mobile-menu');
-    const menu = document.querySelector('.menu');
-    const icon = menuToggle.querySelector('i');
-
-    menuToggle.addEventListener('click', () => {
-        menu.classList.toggle('active');
-        
-        if(menu.classList.contains('active')){
-            icon.classList.replace('ri-menu-line', 'ri-close-line');
-        } else {
-            icon.classList.replace('ri-close-line', 'ri-menu-line');
-        }
-    });
-
-    // Menutup menu otomatis jika link diklik
-    document.querySelectorAll('.menu a').forEach(link => {
-        link.addEventListener('click', () => {
-            menu.classList.remove('active');
-            icon.classList.replace('ri-close-line', 'ri-menu-line');
-        });
-    });
-</script>
-
-<script src="js/slider.js"></script>
-<script src="js/stats.js"></script>
+<?php include "layouts/footer.php"; ?>
 
 </body>
 </html>
